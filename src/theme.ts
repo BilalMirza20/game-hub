@@ -4,10 +4,14 @@ export const system = createSystem(defaultConfig, {
   theme: {
     tokens: {
       colors: {
-        brand: {
-          500: { value: "#3182ce" },
-        },
+        // your color tokens
       },
+    },
+  },
+  globalCss: {
+    // Set light mode as default
+    ":root": {
+      colorScheme: "dark",
     },
   },
 });
