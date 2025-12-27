@@ -35,7 +35,6 @@ const PlatformSelector = ({ onSelectPlatform, selectedPlatform }: Props) => {
               {platform.name}
             </Menu.Item>
           ))}
-          <Menu.Item value="1">Item 1</Menu.Item>
         </Menu.Content>
       </Menu.Positioner>
     </Menu.Root>
