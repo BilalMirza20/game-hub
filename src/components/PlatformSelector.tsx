@@ -1,8 +1,14 @@
 import { Menu, Button, HStack, Text } from "@chakra-ui/react";
 import { BsChevronDown } from "react-icons/bs";
 import usePlatforms from "../hooks/usePlatforms";
+import { Platform } from "../hooks/useGames";
 
-const PlatformSelector = () => {
+interface Props {
+  onSelectPlatform: (Platform: Platform) => void;
+  selectedPlatform: Platform | null;
+}
+
+const PlatformSelector = ({ onSelectPlatform, selectedPlatform }: Props) => {
   const { data, error } = usePlatforms();
 
   if (error) return null;
@@ -12,7 +18,7 @@ const PlatformSelector = () => {
       <Menu.Trigger>
         <Button variant="subtle">
           <HStack gap={2}>
-            <Text>Platforms</Text>
+            <Text>{selectedPlatform?.name || "Platforms"}</Text>
             <BsChevronDown />
           </HStack>
         </Button>
@@ -21,7 +27,11 @@ const PlatformSelector = () => {
       <Menu.Positioner>
         <Menu.Content>
           {data.map((platform) => (
-            <Menu.Item key={platform.id} value={platform.id}>
+            <Menu.Item
+              onClick={() => onSelectPlatform(platform)}
+              key={platform.id}
+              value={platform.id}
+            >
               {platform.name}
             </Menu.Item>
           ))}
