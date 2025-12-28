@@ -2,13 +2,31 @@ import { Menu } from "@ark-ui/react";
 import { Button, HStack } from "@chakra-ui/react";
 import { BsChevronDown } from "react-icons/bs";
 
-const SortSelector = () => {
+interface Props {
+  onSelectSortOrder: (sortOrder: string) => void;
+  sortOrder: string;
+}
+
+const SortSelector = ({ onSelectSortOrder, sortOrder }: Props) => {
+  const sortOrders = [
+    { value: "", label: "Relevance" },
+    { value: "-added", label: "Date added" },
+    { value: "name", label: "Name" },
+    { value: "-released", label: "Release date" },
+    { value: "-metacritic", label: "Popularity" },
+    { value: "-rating", label: "Average rating" },
+  ];
+
+  const currentSortOrder = sortOrders.find(
+    (order) => order.value === sortOrder
+  );
+
   return (
     <Menu.Root>
       <Menu.Trigger>
         <Button variant="subtle">
           <HStack gap={2}>
-            <Text>Order by: Relevance</Text>
+            <Text>{currentSortOrder?.label || "Relevance"}</Text>
             <BsChevronDown />
           </HStack>
         </Button>
@@ -16,12 +34,15 @@ const SortSelector = () => {
 
       <Menu.Positioner>
         <Menu.Content>
-          <Menu.Item>Relevance</Menu.Item>
-          <Menu.Item>Date added</Menu.Item>
-          <Menu.Item>Name</Menu.Item>
-          <Menu.Item>Release date</Menu.Item>
-          <Menu.Item>Popularity</Menu.Item>
-          <Menu.Item>Average rating</Menu.Item>
+          {sortOrders.map((order) => (
+            <Menu.Item
+              onClick={() => onSelectSortOrder(order.value)}
+              key={order.value}
+              value={order.value}
+            >
+              {order.label}
+            </Menu.Item>
+          ))}
         </Menu.Content>
       </Menu.Positioner>
     </Menu.Root>
