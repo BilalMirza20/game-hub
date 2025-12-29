@@ -1,5 +1,5 @@
 import { Menu } from "@ark-ui/react";
-import { Button, HStack, Box } from "@chakra-ui/react";
+import { Button, HStack, Box, Icon } from "@chakra-ui/react";
 import { BsChevronDown } from "react-icons/bs";
 
 interface Props {
@@ -16,22 +16,19 @@ const SortSelector = ({ onSelectSortOrder, sortOrder }: Props) => {
     { value: "-metacritic", label: "Popularity" },
     { value: "-rating", label: "Average rating" },
   ];
-
   const currentSortOrder = sortOrders.find(
     (order) => order.value === sortOrder
   );
-
   return (
     <Menu.Root>
       <Menu.Trigger asChild>
         <Button variant="subtle">
           <HStack gap={2}>
             <Box>{currentSortOrder?.label || "Relevance"}</Box>
-            <BsChevronDown />
+            <Icon as={BsChevronDown as any} />
           </HStack>
         </Button>
       </Menu.Trigger>
-
       <Menu.Positioner>
         <Menu.Content
           style={{

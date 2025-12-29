@@ -8,7 +8,6 @@ interface Props {
 
 const SearchInput = ({ onSearch }: Props) => {
   const ref = useRef<HTMLInputElement>(null);
-
   return (
     <form
       onSubmit={(event) => {
@@ -18,7 +17,7 @@ const SearchInput = ({ onSearch }: Props) => {
     >
       <Box position="relative">
         <Icon
-          as={BsSearch}
+          as={BsSearch as any}
           position="absolute"
           left="10px"
           top="50%"
